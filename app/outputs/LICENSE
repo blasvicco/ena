@@ -1,0 +1,9 @@
+The raw run outputs in this directory (the per-replicate logs, CSV files, text summaries and plots of every study)
+are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Copyright (c) 2026 Blas Eugenio Vicco Zarate
+
+You may share and adapt them for any purpose, provided you give appropriate credit, link to the license, and indicate
+if changes were made. The code that produced them is licensed separately, under the MIT license (see LICENSE at the
+repository root).

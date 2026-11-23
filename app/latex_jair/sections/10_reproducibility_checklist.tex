@@ -1,0 +1,41 @@
+% JAIR's reproducibility checklist (from the JAIR Author Kit): required with the submission, as an appendix; not part of
+% the published version. One answer per item.
+\section{Reproducibility Checklist for JAIR}
+
+\subsection*{All articles:}
+\begin{enumerate}
+    \item All claims investigated in this work are clearly stated. \textbf{yes}
+    \item Clear explanations are given how the work reported substantiates the claims. \textbf{yes}
+    \item Limitations or technical assumptions are stated clearly and explicitly. \textbf{yes}
+    \item Conceptual outlines and/or pseudo-code descriptions of the AI methods introduced in this work are provided, and important implementation details are discussed. \textbf{yes}
+    \item Motivation is provided for all design choices, including algorithms, implementation choices, parameters, data sets and experimental protocols beyond metrics. \textbf{partially}
+\end{enumerate}
+
+\subsection*{Articles containing theoretical contributions:}
+Does this paper make theoretical contributions? \textbf{no}
+
+\subsection*{Articles reporting on computational experiments:}
+Does this paper include computational experiments? \textbf{yes}
+\begin{enumerate}
+    \item All source code required for conducting experiments is included in an online appendix or will be made publicly available upon publication of the paper. The online appendix follows best practices for source code readability and documentation as well as for long-term accessibility. \textbf{partially}
+    \item The source code comes with a license that allows free usage for reproducibility purposes. \textbf{yes}
+    \item The source code comes with a license that allows free usage for research purposes in general. \textbf{yes}
+    \item Raw, unaggregated data from all experiments is included in an online appendix or will be made publicly available upon publication of the paper. The online appendix follows best practices for long-term accessibility. \textbf{partially}
+    \item The unaggregated data comes with a license that allows free usage for reproducibility purposes. \textbf{yes}
+    \item The unaggregated data comes with a license that allows free usage for research purposes in general. \textbf{yes}
+    \item If an algorithm depends on randomness, then the method used for generating random numbers and for setting seeds is described in a way sufficient to allow replication of results. \textbf{yes}
+    \item The execution environment for experiments, the computing infrastructure (hardware and software) used for running them, is described, including GPU/CPU makes and models; amount of memory (cache and RAM); make and version of operating system; names and versions of relevant software libraries and frameworks. \textbf{yes}
+    \item The evaluation metrics used in experiments are clearly explained and their choice is explicitly motivated. \textbf{yes}
+    \item The number of algorithm runs used to compute each result is reported. \textbf{yes}
+    \item Reported results have not been ``cherry-picked'' by silently ignoring unsuccessful or unsatisfactory experiments. \textbf{yes}
+    \item Analysis of results goes beyond single-dimensional summaries of performance (e.g., average, median) to include measures of variation, confidence, or other distributional information. \textbf{yes}
+    \item All (hyper-) parameter settings for the algorithms/methods used in experiments have been reported, along with the rationale or method for determining them. \textbf{partially}
+    \item The number and range of (hyper-) parameter settings explored prior to conducting final experiments have been indicated, along with the effort spent on (hyper-) parameter optimisation. \textbf{partially}
+    \item Appropriately chosen statistical hypothesis tests are used to establish statistical significance in the presence of noise effects. \textbf{yes}
+\end{enumerate}
+
+\subsection*{Articles using data sets:}
+Does this work rely on one or more data sets (possibly obtained from a benchmark generator or similar software artifact)? \textbf{no}
+
+\subsection*{Explanations on any of the answers above (optional):}
+Design choices and hyperparameters: every setting is reported (Appendix~\ref{app:hyperparameters}) and read from the code that ran. The baselines use their implementations' defaults, apart from two documented changes (Section~\ref{sec:setup}). HalfCheetah's environment detector and the Plasticity controller were each chosen by a dedicated study, reported in full; the paper reports no systematic search over ENA's remaining settings. Code and raw data: the source code (MIT license) and the raw replicate-level outputs (CC BY 4.0) are in the public GitHub repository, at the tagged release named in the Code Availability section; the repository is not yet deposited in a long-term archive. Data sets: the experiments use simulated Gymnasium and MuJoCo environments with modified physics, described in the paper; no external data set is used.

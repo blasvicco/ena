@@ -772,7 +772,7 @@ def test_the_generator_reads_every_study_under_app_outputs() -> None:
 		assert OUTPUTS_DIR == os.path.join(APP_DIR, "outputs")
 
 
-@pytest.mark.parametrize("paper", ["latex_ieee", "latex_tmlr"])
+@pytest.mark.parametrize("paper", ["latex_ieee", "latex_jair"])
 def test_parse_paper_accepts_each_paper_folder(paper) -> None:
 	"""The generator writes into one of the two paper folders, named on the command line."""
 	with step("Act/Assert: the folder parsed."):
@@ -791,11 +791,11 @@ def test_parse_paper_rejects_a_missing_or_unknown_folder(argv) -> None:
 	"paper, caption",
 	[
 		("latex_ieee", "\\caption{Skill Ablation: Frozen Test (30 Replicates)}"),
-		("latex_tmlr", "\\caption{Skill ablation: frozen test (30 replicates)}"),
+		("latex_jair", "\\caption{Skill Ablation: Frozen Test (30 Replicates)}"),
 	],
 )
 def test_write_cases_the_table_caption_for_its_paper(tmp_path, paper, caption) -> None:
-	"""Captions are written in sentence case (TMLR) and title-cased for the IEEE build; nothing else in the table changes."""
+	"""Captions are written in sentence case and cased the way each paper wants (both title case); nothing else in the table changes."""
 	with step("Arrange: a sentence-case table."):
 		table = "\\begin{table}[htbp]\n\\caption{Skill ablation: frozen test (30 replicates)}\n\\label{tab:x}\n\\end{table}\n"
 		path = tmp_path / "table.tex"
