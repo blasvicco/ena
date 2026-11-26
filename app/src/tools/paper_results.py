@@ -1,9 +1,9 @@
 #!/usr/bin/env python
 """Generate every number and results table the paper quotes, from the study outputs."""
 # Writes app/<paper>/generated/results.tex — one \resdef{key}{value} per number, quoted in the paper as
-# \Res{key} — app/<paper>/generated/table_*.tex and the figures in app/<paper>/images/, for one paper folder:
-# latex_ieee (the IEEEtran build of the arXiv version) or latex_jair (the JAIR submission). Table captions are
-# written in sentence case and cased by each paper (both title-case them). Re-run it whenever a study gains replicates; the
+# \Res{key} — app/<paper>/generated/table_*.tex and the figures in app/<paper>/images/, for the paper folder
+# latex_ieee (the IEEEtran build of the arXiv version). Table captions are written in sentence case and
+# title-cased for the paper. Re-run it whenever a study gains replicates; the
 # paper then picks up the new numbers on its next build. Never edit the generated files by hand.
 #
 # Keys:
@@ -34,7 +34,7 @@
 #         stats/welch/agree|planned                   Holm decisions Welch's unpaired test keeps, of every Holm family's comparisons
 #
 # Usage:
-#         python src/tools/paper_results.py --paper latex_jair
+#         python src/tools/paper_results.py --paper latex_ieee
 
 # General imports
 import argparse
@@ -118,8 +118,8 @@ from tools.selection_results import (
 	trust_audit_entries,
 )
 
-# The paper folders under app/ the generator writes into, each with how its table captions are cased.
-PAPER_CAPTION_CASE = {"latex_ieee": title_case, "latex_jair": title_case}
+# The paper folder under app/ the generator writes into, with how its table captions are cased.
+PAPER_CAPTION_CASE = {"latex_ieee": title_case}
 CLI_DESCRIPTION = "Generate every number, table and figure the paper quotes into one paper folder's generated/ and images/."
 CAPTION_PATTERN = re.compile(r"^\\caption\{(?P<caption>.*)\}$", re.MULTILINE)
 PHASE_KEYS = {"Training": "train", "Test": "test", "Compute Cost": "compute", "Adaptation": "adapt"}

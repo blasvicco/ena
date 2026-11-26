@@ -12,7 +12,6 @@ services:
     image: texlive/texlive:latest
     volumes:
       - ./app/latex_ieee:/workdir/latex_ieee
-      - ./app/latex_jair:/workdir/latex_jair
     command: ["tail", "-f", "/dev/null"]
     container_name: ena-paper
     working_dir: /workdir
